@@ -1,4 +1,4 @@
-from vram import estimate_vram, gpus_that_fit, kv_cache_gb, weight_gb
+from gpu_vram_calculator.vram import estimate_vram, gpus_that_fit, kv_cache_gb, weight_gb
 
 
 def test_weights():

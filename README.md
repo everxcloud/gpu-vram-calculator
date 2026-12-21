@@ -1,20 +1,32 @@
 <p align="center">
   <a href="https://everxcloud.ai/?utm_source=github&utm_medium=readme&utm_campaign=brand">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/brand/everxcloud-logo-on-dark.png">
-      <img src="assets/brand/everxcloud-logo-on-light.png" alt="EverXCloud: Every GPU. One provider." width="420">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/everxcloud/gpu-vram-calculator/main/assets/brand/everxcloud-logo-on-dark.png">
+      <img src="https://raw.githubusercontent.com/everxcloud/gpu-vram-calculator/main/assets/brand/everxcloud-logo-on-light.png" alt="EverXCloud: Every GPU. One provider." width="420">
     </picture>
   </a>
 </p>
 
 # GPU VRAM calculator for LLMs
 
-Estimate how much GPU memory a large language model needs for inference, and which GPUs can hold it alone or in 2, 4 or 8 cards. One dependency-free Python file, MIT licensed.
+Estimate how much GPU memory a large language model needs for inference, and which GPUs can hold it alone or in 2, 4 or 8 cards. Pure Python, no dependencies, MIT licensed.
+
+For the reasoning behind the numbers (weights, KV cache, quantization) and worked examples up to 405B, read the guide [How much VRAM do you need for an LLM?](https://everxcloud.ai/en/guides/how-much-vram-for-an-llm?utm_source=pypi&utm_medium=parasite&utm_campaign=ps-vram-llama-70b)
+
+## Install
+
+```bash
+pip install gpu-vram-calculator
+```
 
 ## Example
 
+```bash
+gpu-vram --preset 70B --precision bf16 --context 8192
+```
+
 ```python
-from vram import estimate_vram, gpus_that_fit, PRESETS
+from gpu_vram_calculator import estimate_vram, gpus_that_fit, PRESETS
 
 billions, layers, kv_dim = PRESETS["70B"]
 result = estimate_vram(billions, "bf16", layers, kv_dim, context_tokens=8192, batch=1, overhead_percent=10)
@@ -32,10 +44,11 @@ These are planning estimates: real usage depends on the architecture, the infere
 
 ## Live prices
 
-`prices.py` reads https://everxcloud.ai/pricing.json and returns the cheapest in-stock single GPU with enough memory. Marketplace and Premium are two separate price spaces and are reported apart.
+`gpu_vram_calculator/prices.py` reads https://everxcloud.ai/pricing.json and returns the cheapest in-stock single GPU with enough memory. Marketplace and Premium are two separate price spaces and are reported apart.
 
 ```bash
-python prices.py 141   # one GPU with at least 141 GB
+python -m gpu_vram_calculator.prices 141   # one GPU with at least 141 GB
+gpu-vram --preset 70B --prices              # estimate, then live prices
 ```
 
 Snapshot read on 2026-12-20 (pricing file updated 2026-12-20 08:59 UTC), lowest in-stock price per GPU-hour:
@@ -52,6 +65,7 @@ Prices change within minutes; the file is the source of truth. Current terms: ht
 ## Tests
 
 ```bash
+pip install -e . pytest
 python -m pytest
 ```
 

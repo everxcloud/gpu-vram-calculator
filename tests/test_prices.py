@@ -1,4 +1,4 @@
-from prices import cheapest_fit
+from gpu_vram_calculator.prices import cheapest_fit
 
 DATA = {"updated_at": "t", "offers": [
     {"tier": "marketplace", "kind": "full_gpu", "model": "H100 SXM", "vram_gb": 80, "availability": "in_stock", "price_usd_per_gpu_hour": 4.3, "region": "EU"},
