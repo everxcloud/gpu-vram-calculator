@@ -16,13 +16,19 @@ def fetch_pricing(url=PRICING_URL, timeout=15):
 
 
 def cheapest_fit(data, needed_gb):
-    """Per tier, the cheapest in-stock full-GPU offer with at least needed_gb of memory on one card."""
+    """Per tier, the cheapest in-stock on-demand full-GPU offer with at least needed_gb on one card.
+
+    Spot (interruptible) rows are skipped: they can be stopped at any time, so they are not
+    comparable with on-demand prices.
+    """
     best = {"marketplace": None, "premium": None}
     for offer in data.get("offers", []):
         tier = offer.get("tier")
         vram = offer.get("vram_gb")
         price = offer.get("price_usd_per_gpu_hour")
         if tier not in best or offer.get("kind") != "full_gpu" or not vram or price is None:
+            continue
+        if offer.get("pricing_type", "on-demand") == "spot":
             continue
         if offer.get("availability") != "in_stock" or vram < needed_gb:
             continue

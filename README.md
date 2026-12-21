@@ -46,21 +46,21 @@ These are planning estimates: real usage depends on the architecture, the infere
 
 ## Live prices
 
-`gpu_vram_calculator/prices.py` reads https://everxcloud.ai/pricing.json and returns the cheapest in-stock single GPU with enough memory. Marketplace and Premium are two separate price spaces and are reported apart.
+`gpu_vram_calculator/prices.py` reads https://everxcloud.ai/pricing.json and returns the cheapest in-stock, on-demand single GPU with enough memory. Marketplace and Premium are two separate price spaces and are reported apart.
 
 ```bash
 python -m gpu_vram_calculator.prices 141   # one GPU with at least 141 GB
 gpu-vram --preset 70B --prices              # estimate, then live prices
 ```
 
-Snapshot read on 2026-12-20 (pricing file updated 2026-12-20 08:59 UTC), lowest in-stock price per GPU-hour:
+Snapshot read on 2026-12-21 (pricing file updated 2026-12-21 12:52 UTC), lowest in-stock on-demand price per GPU-hour (spot rows excluded):
 
 | Memory needed on one GPU | Marketplace | Premium |
 |---|---|---|
 | 48 GB | RTX A6000 48 GB, $0.60 | RTX A6000 48 GB, $0.60 |
 | 80 GB | A100 SXM 80 GB, $1.72 | A100 SXM 80 GB, $1.62 |
-| 141 GB | H200 141 GB, $5.64 | H200 141 GB, $4.80 |
-| 288 GB | B300 288 GB, $7.70 | B300 288 GB, $10.40 |
+| 141 GB | H200 141 GB, $5.64 | H200 141 GB, $5.22 |
+| 270 GB | B300 270 GB, $7.70 | B300 270 GB, $10.40 |
 
 Prices change within minutes; the file is the source of truth. Current terms: https://everxcloud.ai/en/pricing
 
