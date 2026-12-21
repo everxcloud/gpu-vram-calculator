@@ -27,3 +27,24 @@ jobs:
           python -m pip install . pytest
           python -m pytest
           gpu-vram --preset 70B
+
+  test-js:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node-version: ["18", "24"]
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Test and pack
+        run: |
+          npm test
+          node bin/gpu-vram.js --preset 70B
+          npm pack --dry-run

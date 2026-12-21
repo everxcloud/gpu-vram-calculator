@@ -1,0 +1,39 @@
+{
+  "name": "@everxcloud/gpu-vram-calculator",
+  "version": "0.1.0",
+  "description": "Estimate how much GPU memory (VRAM) an LLM needs for inference, and which GPUs can hold it.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "bin": {
+    "gpu-vram": "bin/gpu-vram.js"
+  },
+  "files": ["index.js", "index.d.ts", "bin/", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test test/vram.test.js test/cli.test.js"
+  },
+  "engines": {
+    "node": ">=18.3"
+  },
+  "keywords": ["gpu", "vram", "llm", "inference", "kv-cache", "calculator"],
+  "author": "EverXCloud",
+  "license": "MIT",
+  "homepage": "https://everxcloud.ai/en/guides/how-much-vram-for-an-llm?utm_source=npm&utm_medium=parasite&utm_campaign=ps-vram-llama-70b",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/everxcloud/gpu-vram-calculator.git",
+    "directory": "js"
+  },
+  "bugs": {
+    "url": "https://github.com/everxcloud/gpu-vram-calculator/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

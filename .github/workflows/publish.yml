@@ -9,6 +9,8 @@ permissions:
 
 jobs:
   build:
+    # js-v* releases publish the npm package (publish-npm.yml), not the Python one.
+    if: ${{ !startsWith(github.event.release.tag_name, 'js-v') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

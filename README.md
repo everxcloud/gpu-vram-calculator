@@ -19,6 +19,8 @@ For the reasoning behind the numbers (weights, KV cache, quantization) and worke
 pip install gpu-vram-calculator
 ```
 
+A JavaScript version with the same formulas is on npm (`npm install @everxcloud/gpu-vram-calculator`); its source is in [`js/`](js/).
+
 ## Example
 
 ```bash
