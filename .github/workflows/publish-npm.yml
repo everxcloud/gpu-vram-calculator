@@ -1,0 +1,72 @@
+name: Publish to npm
+
+# Runs on a GitHub release whose tag starts with js-v (for example js-v0.1.0).
+# The packed tarball is always attached to the release, so it can be published by hand
+# (npm publish <tarball URL> --access public). The publish job runs only when the repository
+# variable NPM_PUBLISH_ENABLED is "true", once npm trusted publishing (OIDC) is configured
+# for this repository and workflow on npmjs.com, or an NPM_TOKEN secret is set.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    if: ${{ startsWith(github.event.release.tag_name, 'js-v') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Check the tag matches package.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: test "js-v$(node -p "require('./package.json').version")" = "$TAG"
+      - name: Test
+        run: npm test
+      - name: Pack
+        run: npm pack
+      - name: Attach the tarball to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" everxcloud-gpu-vram-calculator-*.tgz --clobber --repo "$GITHUB_REPOSITORY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-tarball
+          path: js/everxcloud-gpu-vram-calculator-*.tgz
+
+  publish:
+    needs: pack
+    if: ${{ vars.NPM_PUBLISH_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@everxcloud/gpu-vram-calculator
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: Use an npm version with trusted publishing
+        run: npm install -g npm@11.6.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-tarball
+      - name: Publish with provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish ./everxcloud-gpu-vram-calculator-*.tgz --access public --provenance
