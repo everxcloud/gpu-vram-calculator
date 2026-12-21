@@ -1,9 +1,10 @@
 name: Publish to npm
 
 # Runs on a GitHub release whose tag starts with js-v (for example js-v0.1.0).
-# The packed tarball is attached to the release. Publishing uses npm trusted publishing (OIDC)
-# once it is configured on npmjs.com, or the NPM_TOKEN secret if one is set; with neither,
-# the job stops after attaching the tarball so it can be published by hand.
+# The packed tarball is always attached to the release, so it can be published by hand
+# (npm publish <tarball URL> --access public). The publish job runs only when the repository
+# variable NPM_PUBLISH_ENABLED is "true", once npm trusted publishing (OIDC) is configured
+# for this repository and workflow on npmjs.com, or an NPM_TOKEN secret is set.
 on:
   release:
     types: [published]
@@ -47,6 +48,7 @@ jobs:
 
   publish:
     needs: pack
+    if: ${{ vars.NPM_PUBLISH_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     environment:
       name: npm
