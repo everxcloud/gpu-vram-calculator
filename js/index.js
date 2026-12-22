@@ -2,7 +2,7 @@
  * LLM inference memory estimate: weights + KV cache + runtime overhead, in decimal GB.
  *
  * Same formulas as the EverXCloud LLM VRAM calculator and the Python package gpu-vram-calculator:
- * https://everxcloud.ai/en/tools/llm-vram-calculator?utm_source=npm&utm_medium=package&utm_campaign=vram-calculator
+ * https://everxcloud.ai/en/tools/llm-vram-calculator?utm_source=npm&utm_medium=social&utm_campaign=vram-calculator
  */
 
 /** Bytes per parameter for each weight precision. */

@@ -22,7 +22,7 @@ Estimate the GPU memory an LLM needs for inference (decimal GB).
   --version           show the version
   --help              show this help
 
-Guide: https://everxcloud.ai/en/guides/how-much-vram-for-an-llm?utm_source=npm&utm_medium=cli&utm_campaign=vram-calculator`;
+Guide: https://everxcloud.ai/en/guides/how-much-vram-for-an-llm?utm_source=npm&utm_medium=social&utm_campaign=vram-calculator`;
 
 function fail(message) {
   process.stderr.write(`gpu-vram: ${message}\n`);
