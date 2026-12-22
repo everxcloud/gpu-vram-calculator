@@ -49,6 +49,6 @@ These are planning estimates: real usage depends on the architecture, the infere
 
 ## Online version
 
-An interactive version with the full GPU catalog is available on EverXCloud: https://everxcloud.ai/en/tools/llm-vram-calculator?utm_source=npm&utm_medium=readme&utm_campaign=vram-calculator
+An interactive version with the full GPU catalog is available on EverXCloud: https://everxcloud.ai/en/tools/llm-vram-calculator?utm_source=npm&utm_medium=social&utm_campaign=vram-calculator
 
 EverXCloud is a US spot exchange for renting cloud GPUs by the hour.

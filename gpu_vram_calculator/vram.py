@@ -1,7 +1,7 @@
 """LLM inference memory estimate: weights + KV cache + runtime overhead, in decimal GB.
 
 Same formulas as the EverXCloud LLM VRAM calculator:
-https://everxcloud.ai/en/tools/llm-vram-calculator?utm_source=github&utm_medium=repository&utm_campaign=vram-calculator
+https://everxcloud.ai/en/tools/llm-vram-calculator?utm_source=github&utm_medium=social&utm_campaign=vram-calculator
 """
 
 PRECISION_BYTES = {"fp32": 4.0, "bf16": 2.0, "fp16": 2.0, "fp8": 1.0, "int8": 1.0, "int4": 0.5}

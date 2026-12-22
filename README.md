@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://everxcloud.ai/?utm_source=github&utm_medium=readme&utm_campaign=brand">
+  <a href="https://everxcloud.ai/?utm_source=github&utm_medium=social&utm_campaign=brand">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/everxcloud/gpu-vram-calculator/main/assets/brand/everxcloud-logo-on-dark.png">
       <img src="https://raw.githubusercontent.com/everxcloud/gpu-vram-calculator/main/assets/brand/everxcloud-logo-on-light.png" alt="EverXCloud: Every GPU. One provider." width="420">
@@ -73,6 +73,6 @@ python -m pytest
 
 ## Online version
 
-An interactive version with the full GPU catalog and live rental prices is available on EverXCloud: https://everxcloud.ai/en/tools/llm-vram-calculator?utm_source=github&utm_medium=repository&utm_campaign=vram-calculator
+An interactive version with the full GPU catalog and live rental prices is available on EverXCloud: https://everxcloud.ai/en/tools/llm-vram-calculator?utm_source=github&utm_medium=social&utm_campaign=vram-calculator
 
 EverXCloud is a US spot exchange for renting cloud GPUs by the hour.
