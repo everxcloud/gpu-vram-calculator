@@ -53,12 +53,12 @@ python -m gpu_vram_calculator.prices 141   # one GPU with at least 141 GB
 gpu-vram --preset 70B --prices              # estimate, then live prices
 ```
 
-Snapshot read on 2026-12-23 (pricing file updated 2026-12-23 18:20 UTC), lowest in-stock on-demand price per GPU-hour (spot rows excluded):
+Snapshot read on 2026-12-24 (pricing file updated 2026-12-24 15:16 UTC), lowest in-stock on-demand price per GPU-hour (spot rows excluded):
 
 | Memory needed on one GPU | Marketplace | Premium |
 |---|---|---|
-| 48 GB | RTX PRO 6000 Blackwell 96 GB, $1.77 | RTX A6000 48 GB, $0.60 |
-| 80 GB | RTX PRO 6000 Blackwell 96 GB, $1.77 | A100 SXM 80 GB, $1.31 |
+| 48 GB | RTX PRO 6000 Blackwell 96 GB, $1.29 | RTX A6000 48 GB, $0.64 |
+| 80 GB | RTX PRO 6000 Blackwell 96 GB, $1.29 | A100 SXM 80 GB, $0.99 |
 | 141 GB | B300 288 GB, $7.70 | H200 NVL 141 GB, $3.00 |
 | 288 GB | B300 288 GB, $7.70 | B300 288 GB, $9.11 |
 
