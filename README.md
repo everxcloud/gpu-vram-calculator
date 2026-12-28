@@ -53,14 +53,14 @@ python -m gpu_vram_calculator.prices 141   # one GPU with at least 141 GB
 gpu-vram --preset 70B --prices              # estimate, then live prices
 ```
 
-Snapshot read on 2026-12-27 (pricing file updated 2026-12-27 16:03 UTC), lowest in-stock on-demand price per GPU-hour for a 1-GPU server (spot rows excluded; multi-GPU servers can cost less per GPU):
+Snapshot read on 2026-12-28 (pricing file updated 2026-12-28 09:25 UTC), lowest in-stock on-demand price per GPU-hour for a 1-GPU server (spot rows excluded; multi-GPU servers can cost less per GPU):
 
 | Memory needed on one GPU | Marketplace | Premium |
 |---|---|---|
-| 48 GB | RTX PRO 6000 Blackwell 96 GB, $1.29 | RTX A6000 48 GB, $0.64 |
-| 80 GB | RTX PRO 6000 Blackwell 96 GB, $1.29 | A100 PCIe 80 GB, $1.68 |
-| 141 GB | B300 288 GB, $7.70 | H200 NVL 141 GB, $3.00 |
-| 288 GB | B300 288 GB, $7.70 | no 1-GPU on-demand server; B300 288 GB, 8-GPU server: $10.80 per GPU |
+| 48 GB | RTX PRO 6000 Blackwell 96 GB, $1.29 | RTX A6000 48 GB, $0.94 |
+| 80 GB | RTX PRO 6000 Blackwell 96 GB, $1.29 | A100 PCIe 80 GB, $1.54 |
+| 141 GB | Premium only today | H200 NVL 141 GB, $2.75 |
+| 288 GB | Premium only today | B300 288 GB, 1-GPU server: $20.18; 8-GPU server: $9.90 per GPU |
 
 Prices change within minutes; the file is the source of truth. Current terms: https://everxcloud.ai/en/pricing
 
