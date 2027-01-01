@@ -64,7 +64,7 @@ Snapshot read on 2027-01-01 (pricing file updated 2027-01-01 03:33 UTC), lowest 
 
 Prices change within minutes; the file is the source of truth. Current terms: https://everxcloud.ai/en/pricing
 
-Rent a card that fits, prices as shown on each card page on 2027-01-01: [RTX 4090 24GB from $0.66/hr](https://everxcloud.ai/en/gpu/rtx-4090-24gb?utm_source=github&utm_medium=social&utm_campaign=vram-calculator) · [RTX PRO 6000 96GB from $1.29/hr](https://everxcloud.ai/en/gpu/rtx-pro-6000-96gb?utm_source=github&utm_medium=social&utm_campaign=vram-calculator) · [H100 SXM 80GB, Premium from $4.80/hr](https://everxcloud.ai/en/gpu/h100-sxm-80gb?utm_source=github&utm_medium=social&utm_campaign=vram-calculator) · [H200 141GB from $7.80/hr](https://everxcloud.ai/en/gpu/h200-141gb?utm_source=github&utm_medium=social&utm_campaign=vram-calculator). New accounts get $5 free credit.
+Rent a card that fits, prices as shown on each card page on 2027-01-01: [RTX 4090 24GB from $0.66/hr](https://everxcloud.ai/en/gpu/rtx-4090-24gb?utm_source=github&utm_medium=social&utm_campaign=vram-calculator) · [RTX PRO 6000 96GB from $1.29/hr](https://everxcloud.ai/en/gpu/rtx-pro-6000-96gb?utm_source=github&utm_medium=social&utm_campaign=vram-calculator) · [H100 SXM 80GB, Premium from $4.80/hr](https://everxcloud.ai/en/gpu/h100-sxm-80gb?utm_source=github&utm_medium=social&utm_campaign=vram-calculator) · [H200 141GB from $7.80/hr](https://everxcloud.ai/en/gpu/h200-141gb?utm_source=github&utm_medium=social&utm_campaign=vram-calculator). New customers: top up $10, we add $5 of credit: $15 of GPU time, about 11 hours on an RTX PRO 6000 (96 GB).
 
 ## Tests
 
